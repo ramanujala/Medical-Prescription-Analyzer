@@ -39,3 +39,8 @@ npm-debug.log*
 
 # Local fine-tuned OCR checkpoints (~GB+); regenerate with backend/train_custom_ocr.py
 backend/custom_medical_ocr_model/
+
+# Datasets
+RxHandBD-ML/
+RxHandBD-Raw/
+data/

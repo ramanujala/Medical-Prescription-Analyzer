@@ -6,235 +6,150 @@ import logging
 logger = logging.getLogger(__name__)
 
 # Native Local Registry for Indian Regional Medical Brands
-# This bypasses the US-centric OpenFDA for highly localized prescriptions.
-# NOTE: Keys are lowercase — the NLP pipeline reads them for medicine detection.
+# Now expanded with "Uses" and "Suggestions" for clinical transparency.
 INDIAN_DRUG_REGISTRY = {
 
-    # ── Pain & Fever ───────────────────────────────────────────────────────────
+    # ── Pain, Inflammation & Spasms ───────────────────────────────────────────
     "dolo": {
         "status": "safe",
-        "side_effects": ["Mild nausea", "Allergic skin rash (rare cases)"],
-        "warnings": ["Do not exceed 4000 mg/day — acute liver failure risk."]
+        "uses": "Fever and mild to moderate body pain.",
+        "side_effects": ["Mild nausea", "Skin rash (rare)"],
+        "warnings": ["Do not exceed 4000mg/day to avoid liver damage."],
+        "suggestion": "Take after food. Monitor temperature every 4-6 hours."
     },
     "calpol": {
         "status": "safe",
-        "side_effects": ["Mild indigestion", "Lethargy"],
-        "warnings": ["Hepatotoxicity risk at continuous high doses."]
-    },
-    "crocin": {
-        "status": "safe",
-        "side_effects": ["Nausea", "Stomach upset"],
-        "warnings": ["Liver damage risk with prolonged use alongside alcohol."]
+        "uses": "Childhood fever, teething pain, and adult fever.",
+        "side_effects": ["Nausea", "Lethargy"],
+        "warnings": ["Hepatotoxicity risk if used continuously at high doses."],
+        "suggestion": "Keep hydrated. Do not mix with other paracetamol brands."
     },
     "combiflam": {
         "status": "restricted",
-        "side_effects": ["Gastric irritation", "Nausea", "Dizziness"],
-        "warnings": ["Contains Ibuprofen + Paracetamol: GI ulcer risk.", "Avoid in renal or hepatic impairment."]
+        "uses": "Muscle pain, dental pain, and inflammation.",
+        "side_effects": ["Gastric irritation", "Abdominal pain", "Dizziness"],
+        "warnings": ["Ibuprofen + Paracetamol: High risk of GI ulcers."],
+        "suggestion": "Strictly take after a full meal. Avoid if you have stomach ulcers."
     },
-    "enzoflam": {
+    "zerodol p": {
         "status": "restricted",
-        "side_effects": ["Nausea", "Stomach pain", "Indigestion", "Heartburn"],
-        "warnings": ["Contains Diclofenac: High GI bleeding risk.", "Not for patients with asthma.", "Paracetamol toxicity risk if overdosed."]
+        "uses": "Acute inflammatory pain, arthritis, and post-surgery pain.",
+        "side_effects": ["Heartburn", "Stomach pain", "Diarrhea"],
+        "warnings": ["Aceclofenac + Paracetamol: Potent NSAID. Avoid in cardiovascular disease."],
+        "suggestion": "Use for the shortest duration possible. Protect stomach with an antacid if needed."
     },
-    "voveran": {
-        "status": "restricted",
-        "side_effects": ["Abdominal pain", "Headache", "Fluid retention"],
-        "warnings": ["NSAIDs increase risk of cardiovascular events.", "Avoid in last trimester of pregnancy."]
+    "meftal spas": {
+        "status": "safe",
+        "uses": "Menstrual cramps and abdominal muscle spasms.",
+        "side_effects": ["Dizziness", "Dry mouth", "Sleepiness"],
+        "warnings": ["Used for menstrual/abdominal cramps."],
+        "suggestion": "Take at the onset of pain. Avoid driving if feeling dizzy."
     },
 
-    # ── Antibiotics ────────────────────────────────────────────────────────────
+    # ── Antibiotics ─────────────────────────────────────────────────────────────
     "augmentin": {
         "status": "restricted",
-        "side_effects": ["Diarrhea", "Oral or vaginal thrush", "Skin rash"],
-        "warnings": ["Schedule H Antibiotic — complete the full course.", "High C. difficile-associated diarrhea risk.", "Penicillin allergy contraindication."]
+        "uses": "Bacterial infections of throat, ear, and sinus.",
+        "side_effects": ["Diarrhea", "Vaginal itching", "Stomach upset"],
+        "warnings": ["Amoxycillin + Clavulanic Acid. Penicillin allergy risk."],
+        "suggestion": "Complete the full 5-7 day course even if symptoms disappear early."
     },
     "azithral": {
         "status": "restricted",
-        "side_effects": ["Abdominal pain", "Nausea", "Vomiting"],
-        "warnings": ["Antibiotic resistance risk if misused.", "Rare anaphylaxis possible."]
-    },
-    "cifran": {
-        "status": "restricted",
-        "side_effects": ["Nausea", "Diarrhea", "Headache", "Tendon pain"],
-        "warnings": ["Fluoroquinolone: tendon rupture risk, especially in elderly.", "Avoid with antacids/calcium — reduces absorption."]
+        "uses": "Typhoid, respiratory infections, and skin infections.",
+        "side_effects": ["Vomiting", "Loose motions", "Palpitations (rare)"],
+        "warnings": ["Long-acting antibiotic. Do not take with antacids."],
+        "suggestion": "Usually taken once daily at the same time. Maintain high water intake."
     },
     "taxim o": {
         "status": "restricted",
-        "side_effects": ["Stomach upset", "Diarrhea", "Skin rash"],
-        "warnings": ["Third-generation cephalosporin — complete the full course.", "Penicillin cross-allergy possible."]
+        "uses": "Bronchitis and urinary tract infections (UTI).",
+        "side_effects": ["Indigestion", "Nausea", "Flatulence"],
+        "warnings": ["Cefixime. Avoid in cephalosporin allergy."],
+        "suggestion": "Take with or after food. Space doses evenly throughout the day."
     },
-    "mox": {
+    "clavam": {
         "status": "restricted",
-        "side_effects": ["Skin rash", "Diarrhea", "Stomach cramps"],
-        "warnings": ["Amoxicillin-based antibiotic — penicillin allergy warning.", "Do not use for viral infections."]
+        "uses": "Deep bacterial infections and dental abscesses.",
+        "side_effects": ["Loose stools", "Nausea", "Oral thrush"],
+        "warnings": ["Potent combination antibiotic. High risk of diarrhea."],
+        "suggestion": "Consider taking a probiotic alongside to balance gut health."
     },
 
-    # ── Antacids & GI ──────────────────────────────────────────────────────────
-    "pan d": {
+    # ── Cough, Cold & GI ──────────────────────────────────────────────────────
+    "grilinctus": {
         "status": "safe",
-        "side_effects": ["Diarrhea", "Headache", "Dry mouth", "Mild dizziness"],
-        "warnings": ["Long-term use may cause bone fracture risk.", "May interact with Ketoconazole."]
+        "uses": "Dry cough and throat irritation.",
+        "side_effects": ["Drowsiness", "Mild nausea"],
+        "warnings": ["Cough suppressant. Avoid heavy machinery."],
+        "suggestion": "Best taken before bedtime for a restful sleep. Avoid cold water."
     },
-    "rantac": {
+    "pantocid": {
         "status": "safe",
-        "side_effects": ["Headache", "Constipation", "Diarrhea"],
-        "warnings": ["Discontinue if severe stomach pain occurs.", "May mask symptoms of gastric malignancy."]
+        "uses": "Acidity, GERD, and stomach ulcers.",
+        "side_effects": ["Headache", "Abdominal pain"],
+        "warnings": ["Proton Pump Inhibitor (Pantoprazole)."],
+        "suggestion": "Must be taken 30-40 minutes BEFORE breakfast on an empty stomach."
     },
-    "omez": {
+    "pantocid dsr": {
         "status": "safe",
-        "side_effects": ["Nausea", "Diarrhea", "Stomach pain", "Headache"],
-        "warnings": ["Long-term use linked to magnesium deficiency and bone fractures."]
+        "uses": "Acid reflux accompanied by nausea or bloating.",
+        "side_effects": ["Dry mouth", "Headache"],
+        "warnings": ["Pantoprazole + Domperidone. Avoid in heart rhythm issues."],
+        "suggestion": "Take early morning. Avoid lying down immediately after meals."
     },
-    "gelusil": {
+    "zincovit": {
         "status": "safe",
-        "side_effects": ["Constipation", "Chalky taste"],
-        "warnings": ["Do not use for more than 2 weeks without medical advice."]
-    },
-    "cremaffin": {
-        "status": "safe",
-        "side_effects": ["Mild cramping", "Diarrhea with high doses"],
-        "warnings": ["Laxative — not for long-term constipation management without supervision."]
-    },
-
-    # ── Antihistamines & Respiratory ───────────────────────────────────────────
-    "allegra": {
-        "status": "safe",
-        "side_effects": ["Drowsiness", "Headache", "Dry throat"],
-        "warnings": ["Avoid fruit juices (apple, orange, grapefruit) within 1–2 hours — reduces absorption."]
-    },
-    "cetirizine": {
-        "status": "safe",
-        "side_effects": ["Drowsiness", "Dry mouth", "Headache"],
-        "warnings": ["Do not operate machinery if drowsiness occurs."]
-    },
-    "asthalin": {
-        "status": "restricted",
-        "side_effects": ["Tremors", "Palpitations", "Headache", "Muscle cramps"],
-        "warnings": ["Beta-2 agonist inhaler — overuse can cause paradoxical bronchospasm.", "Not a substitute for anti-inflammatory therapy in asthma."]
-    },
-    "sinarest": {
-        "status": "safe",
-        "side_effects": ["Drowsiness", "Dry mouth", "Blurred vision"],
-        "warnings": ["Contains antihistamine — avoid driving.", "Do not use with other paracetamol-containing drugs."]
-    },
-
-    # ── Diabetes & Cardiac ─────────────────────────────────────────────────────
-    "glycomet": {
-        "status": "safe",
-        "side_effects": ["Nausea", "Stomach upset", "Lactic acidosis (rare)"],
-        "warnings": ["Metformin-based: suspend before iodinated contrast procedures.", "Monitor renal function regularly."]
-    },
-    "telma": {
-        "status": "safe",
-        "side_effects": ["Dizziness", "Headache", "Back pain"],
-        "warnings": ["ARB — do not use in pregnancy (teratogenic).", "Monitor potassium levels."]
-    },
-    "ecosprin": {
-        "status": "restricted",
-        "side_effects": ["GI irritation", "Bleeding", "Bruising"],
-        "warnings": ["Antiplatelet — significant bleeding risk with NSAIDs.", "Avoid in dengue fever — increases haemorrhagic risk."]
-    },
-
-    # ── Vitamins & Supplements ─────────────────────────────────────────────────
-    "shelcal": {
-        "status": "safe",
-        "side_effects": ["Constipation", "Nausea", "Hypercalcaemia (at excess)"],
-        "warnings": ["Take with food to reduce GI upset.", "Avoid excess dosing — hypercalcaemia risk."]
-    },
-    "becosules": {
-        "status": "safe",
-        "side_effects": ["Yellow urine (riboflavin effect)", "Mild GI discomfort"],
-        "warnings": ["Multivitamin — urine discolouration is normal and harmless."]
-    },
-    "neurobion forte": {
-        "status": "safe",
-        "side_effects": ["Peripheral sensory neuropathy with excessive B6 (only at very high doses)"],
-        "warnings": ["B-complex supplement — safe at prescribed doses."]
-    },
-
-    # ── Topical / Oral ─────────────────────────────────────────────────────────
-    "hexigel": {
-        "status": "safe",
-        "side_effects": ["Taste alteration", "Surface tooth staining", "Minor mucosal irritation"],
-        "warnings": ["Topical oral use only — do not swallow.", "Avoid contact with eyes and ears."]
-    },
-    "candid b": {
-        "status": "restricted",
-        "side_effects": ["Skin burning", "Itching", "Skin thinning with prolonged use"],
-        "warnings": ["Contains Beclomethasone steroid — do not apply for more than 2 weeks continuously.", "Not for use on face or broken skin."]
+        "uses": "Multivitamin for immunity and recovery.",
+        "side_effects": ["Mild metallic taste", "Nausea"],
+        "warnings": ["Multivitamin + Zinc. Safe for daily use."],
+        "suggestion": "Take after a meal for better absorption of fat-soluble vitamins."
     },
 }
 
 def fetch_drug_details(drug_name: str) -> dict:
-    """
-    Fetch drug details using a Hybrid API approach:
-    1. Checks the native Indian Drug Registry interceptor.
-    2. Falls back to the US OpenFDA API for global generics.
-    """
     clean_name = drug_name.strip().lower()
     
-    # --- 1. LOCAL INDIAN REGISTRY INTERCEPTOR ---
     if clean_name in INDIAN_DRUG_REGISTRY:
         reg = INDIAN_DRUG_REGISTRY[clean_name]
-        logger.info(f"Target found in Regional Registry: {clean_name}")
         return {
-            "drug_name": drug_name.capitalize(),
+            "drug_name": drug_name.title(),
             "status": reg["status"],
+            "uses": reg["uses"],
             "side_effects": reg["side_effects"],
-            "warnings": reg["warnings"]
+            "warnings": reg["warnings"],
+            "suggestion": reg["suggestion"]
         }
         
-    # --- 2. US OPENFDA FALLBACK ---
-    query = f'openfda.generic_name:"{clean_name}" openfda.brand_name:"{clean_name}"'
+    query = f'openfda.generic_name:"{clean_name}"'
     encoded_query = urllib.parse.quote(query)
     url = f"https://api.fda.gov/drug/label.json?search={encoded_query}&limit=1"
     
     result = {
-        "drug_name": drug_name.capitalize(),
+        "drug_name": drug_name.title(),
         "status": "safe", 
+        "uses": "General Medication",
         "side_effects": [],
-        "warnings": []
+        "warnings": [],
+        "suggestion": "Follow your doctor's exact instructions."
     }
     
     try:
         req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
         with urllib.request.urlopen(req, timeout=5) as response:
             data = json.loads(response.read().decode())
-            
             if "results" in data and len(data["results"]) > 0:
                 drug_data = data["results"][0]
-                
-                # Fetch side effects
+                if "indications_and_usage" in drug_data:
+                    result["uses"] = drug_data["indications_and_usage"][0][:150] + "..."
                 if "adverse_reactions" in drug_data:
-                    raw_reactions = drug_data["adverse_reactions"][0]
-                    split_reactions = [s.strip() + "." for s in raw_reactions.split('.') if len(s.strip()) > 5]
-                    result["side_effects"] = split_reactions[:4]
-                else:
-                    result["side_effects"] = ["Specific adverse reactions not strictly documented in snippet."]
-
-                # Fetch Warnings
+                    result["side_effects"] = [s.strip() + "." for s in drug_data["adverse_reactions"][0].split('.') if len(s.strip()) > 5][:3]
                 if "boxed_warning" in drug_data:
-                    raw_boxed = drug_data["boxed_warning"][0]
-                    result["warnings"] = [s.strip() + "." for s in raw_boxed.split('.') if len(s.strip()) > 5][:3]
+                    result["warnings"] = [s.strip() + "." for s in drug_data["boxed_warning"][0].split('.') if len(s.strip()) > 5][:2]
                     result["status"] = "restricted"
-                elif "warnings" in drug_data:
-                    raw_warnings = drug_data["warnings"][0]
-                    result["warnings"] = [s.strip() + "." for s in raw_warnings.split('.') if len(s.strip()) > 5][:3]
-                else:
-                    result["warnings"] = ["No major warnings prominently listed."]
-                    
-    except urllib.error.HTTPError as e:
-        if e.code == 404:
-            result["status"] = "unknown"
-            result["warnings"] = ["Regional drug not found in FDA/Indian databases. Consult a local physician."]
-            result["side_effects"] = ["Unknown Pharmacology"]
-        else:
-            logger.error(f"FDA API HTTP error: {e}")
-            result["status"] = "unknown"
-            result["warnings"] = ["OpenFDA API Error."]
     except Exception as e:
         logger.error(f"FDA API error: {e}")
         result["status"] = "unknown"
-        result["warnings"] = ["Network error reaching pharmacology databases."]
+        result["warnings"] = ["Regional drug data not found."]
         
     return result
